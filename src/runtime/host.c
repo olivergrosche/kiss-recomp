@@ -432,6 +432,8 @@ static BOOL CALLBACK find_window(HWND w, LPARAM out) {
 }
 
 static void shot(const char* file) {
+    /* Never under --headless: off the input desktop PrintWindow/screen DCs read the physical screen (the user's own windows). */
+    if (getenv("NATIVE32_HEADLESS")) { printf("[shot] screen shots are off under --headless\n"); return; }
     HWND w = NULL;
     RECT rc;
     EnumWindows(find_window, (LPARAM)&w);
